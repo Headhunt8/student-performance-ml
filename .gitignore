@@ -1,0 +1,71 @@
+# Python environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Node dependencies
+node_modules/
+frontend/node_modules/
+
+# Build outputs
+dist/
+build/
+frontend/dist/
+
+# Vite cache
+frontend/.vite/
+
+# Test and coverage cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Generated processed data
+data/processed/
+
+# Archives
+*.zip
+
+# Logs
+*.log
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Redundant model artifacts (API uses four selected pipelines)
+models/preprocessor_*.pkl
+models/best_model_math_config_a.pkl
+models/best_model_math_config_b.pkl
+models/best_model_por_config_a.pkl
+models/tuned_model_por_config_b.pkl
+
+# Old downloaded archive
+data/raw/.student.zip_old
+**/.student.zip_old

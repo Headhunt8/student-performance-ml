@@ -1,0 +1,57 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400;1,600&display=swap");
+
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Primary CTA - Burnt Orange only */
+  .btn-primary {
+    @apply bg-orange text-cream px-8 py-4 rounded-lg font-medium text-lg transition-all duration-200;
+    @apply hover:opacity-90 hover:shadow-lg hover:scale-105;
+    @apply active:scale-100;
+  }
+
+  /* Secondary CTA - Outlined */
+  .btn-secondary {
+    @apply border-2 border-ink text-ink px-8 py-4 rounded-lg font-medium text-lg transition-all duration-200;
+    @apply hover:bg-ink hover:text-cream;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-white rounded-2xl p-8 shadow-sm transition-all duration-200;
+    @apply hover:shadow-md;
+  }
+
+  /* Section container */
+  .section {
+    @apply max-w-7xl mx-auto px-6 py-24;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
