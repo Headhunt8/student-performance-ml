@@ -1,7 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
-  checkHealth,
   getModels,
   predictGrade,
   type ModelsResponse,
@@ -182,20 +181,20 @@ function App() {
   useEffect(() => {
     let active = true;
 
-    checkHealth()
-      .then(() => {
-        if (active) setApiStatus('connected');
-      })
-      .catch(() => {
-        if (active) setApiStatus('error');
-      });
-
+    // The models endpoint is the real frontend integration check.
+    // If it succeeds, the backend is connected even if /health is blocked.
     getModels()
       .then((data) => {
-        if (active) setModels(data);
+        if (active) {
+          setModels(data);
+          setApiStatus('connected');
+        }
       })
       .catch(() => {
-        if (active) setModels(null);
+        if (active) {
+          setModels(null);
+          setApiStatus('error');
+        }
       });
 
     return () => {
